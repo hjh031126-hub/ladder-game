@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사다리타기</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>사다리타기</h1>
+  </header>
+
+  <main>
+    <section class="panel">
+      <label for="count">참여자 인원수 ({{ min_players }}~{{ max_players }}명)</label>
+      <div class="row">
+        <input type="number" id="count" min="{{ min_players }}" max="{{ max_players }}" value="4">
+        <button id="build-btn" class="btn primary">입력 완료 / 사다리 만들기</button>
+      </div>
+
+      <div class="inputs">
+        <div>
+          <h3>참여자 이름</h3>
+          <div id="names-box" class="input-grid"></div>
+        </div>
+        <div>
+          <h3>결과 항목</h3>
+          <div id="results-box" class="input-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="row">
+        <button id="start-btn" class="btn success" disabled>시작</button>
+        <button id="reset-btn" class="btn" disabled>다시 하기</button>
+        <span id="message" class="message"></span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="ladder" width="800" height="520"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- 최종 결과 팝업 -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <svg class="trophy" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M18 8h28v14c0 8-6 14-14 14s-14-6-14-14V8z" fill="#f5c542"/>
+        <path d="M18 12H8v4c0 6 4 10 10 11M46 12h10v4c0 6-4 10-10 11" fill="none" stroke="#f5c542" stroke-width="3"/>
+        <rect x="28" y="36" width="8" height="8" fill="#e0a526"/>
+        <rect x="20" y="44" width="24" height="6" rx="2" fill="#b8790f"/>
+        <text x="32" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff8dc">1</text>
+      </svg>
+      <h2>최종 결정!</h2>
+      <ul id="result-list"></ul>
+      <button id="close-btn" class="btn primary">확인</button>
+    </div>
+  </div>
+
+  <canvas id="confetti" class="confetti hidden"></canvas>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
